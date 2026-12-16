@@ -1,0 +1,43 @@
+.ae-open, .ae-dialog, .ae-consent, .ae-settings, .ae-dialog button, .ae-dialog a, .ae-consent button {
+  box-sizing:border-box; font:500 15px/1.5 Manrope,Arial,sans-serif; letter-spacing:normal;
+  text-transform:none; color:#f5f2ed;
+}
+.ae-open, .ae-dialog button, .ae-consent button, .ae-settings {
+  cursor:pointer; background:none; border:none; margin:0;
+}
+.ae-open {
+  position:fixed; z-index:200; right:clamp(16px,3vw,54px);
+  bottom:calc(clamp(16px,3vw,40px) + env(safe-area-inset-bottom));
+  display:flex; align-items:center; gap:12px; padding:15px 23px;
+  background:#24634f; border-radius:40px; box-shadow:0 6px 24px #0004;
+  border:1px solid #ffffff25; transition:background .22s;
+}
+.ae-open::before {
+  content:""; width:19px; height:19px;
+  background:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23f5f2ed' stroke-width='1.6' stroke-linejoin='round'%3E%3Cpath d='M21 11.5a9.5 9.5 0 0 1-13.6 8.6L2 22l1.8-5.1A9.5 9.5 0 1 1 21 11.5Z'/%3E%3C/svg%3E");
+}
+.ae-open:hover {background:#29745b}
+.ae-dialog, .ae-consent {background:#1e2020; border:1px solid #c9b38c55; border-radius:16px}
+.ae-dialog {
+  position:fixed; inset:0; margin:auto; padding:clamp(22px,5vw,36px);
+  width:min(440px,92vw); max-height:90dvh; overflow:auto;
+}
+.ae-dialog::backdrop {background:#08090ad6; backdrop-filter:blur(6px)}
+body:has(.ae-dialog[open]) {overflow:hidden}
+.ae-dialog .ae-close {position:absolute; top:6px; right:6px; padding:0; width:44px; height:44px; font-size:26px}
+.ae-dialog h2 {margin:10px 0 4px; font:400 clamp(29px,6vw,41px)/1.2 "Cormorant Garamond",Georgia,serif; letter-spacing:normal}
+.ae-dialog p {font:inherit; font-size:14px; color:#c9b38c; margin:0 0 24px}
+.ae-dialog .ae-link {display:flex; justify-content:space-between; padding:14px 0; border-top:1px solid #ffffff24; text-decoration:none}
+.ae-dialog .ae-link::after {content:"↗"; color:#c9b38c}
+.ae-dialog .ae-max{width:100%;text-align:left}
+.ae-dialog .ae-max::after{content:"⧉"}
+.ae-dialog p[role="status"]{user-select:text;margin:0 0 12px}
+.ae-dialog .ae-link:hover, .ae-dialog .ae-close:hover {color:#c9b38c}
+.ae-dialog .ae-save {width:100%; margin-top:12px; padding:14px; background:#c9b38c; color:#171819; border-radius:32px}
+.ae-consent {position:fixed; z-index:205; bottom:calc(88px + env(safe-area-inset-bottom)); left:16px; width:min(405px,100vw - 32px); padding:20px; max-height:65dvh; overflow:auto}
+.ae-consent[hidden] {display:none}
+.ae-consent p {font:inherit; margin:0 0 12px}
+.ae-consent button {padding:10px; color:#c9b38c; text-decoration:underline}
+.ae-settings {display:block; padding:12px 16px 95px; background:#171819; width:100%; font-size:13px; text-decoration:underline}
+:is(.ae-settings,.ae-open,.ae-dialog button,.ae-dialog a,.ae-consent button):focus-visible {outline:2px solid #f5f2ed; outline-offset:2px}
+@media(max-width:600px){.ae-open {font-size:14px; padding:13px 18px}}
